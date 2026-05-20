@@ -1,0 +1,67 @@
+<html>
+    <head>
+        <title>CORA</title>
+    </head>
+    <body style="background: linear-gradient(135deg, #ffe0ec 0%, #fff6f0 100%); margin:0; padding:0; overflow-x:hidden; min-height:100vh; position:relative;">
+                <!-- Corazones flotantes animados -->
+                <style>
+                    .floating-heart {
+                        position: absolute;
+                        pointer-events: none;
+                        animation: floatUp 8s linear infinite;
+                        opacity: 0.7;
+                    }
+                    @keyframes floatUp {
+                        0% { transform: translateY(100vh) scale(1) rotate(0deg); opacity: 0.7; }
+                        80% { opacity: 1; }
+                        100% { transform: translateY(-10vh) scale(1.2) rotate(20deg); opacity: 0; }
+                    }
+                    .main-message {
+                        position: absolute;
+                        top: 50%;
+                        left: 50%;
+                        transform: translate(-50%, -50%);
+                        background: rgba(255,255,255,0.85);
+                        border-radius: 32px;
+                        box-shadow: 0 8px 32px rgba(230,57,70,0.12);
+                        padding: 48px 36px;
+                        text-align: center;
+                        z-index: 20;
+                    }
+                    .main-message .big-heart {
+                        font-size: 4rem;
+                        color: #ff6f91;
+                        text-shadow: 2px 2px 12px #fff;
+                        margin-bottom: 12px;
+                    }
+                </style>
+
+
+                <!-- Imagen centrada -->
+                <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -60%); z-index: 30; display: flex; flex-direction: column; align-items: center;">
+                    <img src="cp.png" alt="cp" style="max-width: 400px; width: 75vw; height: auto; border-radius: 24px; box-shadow: 0 8px 32px rgba(230,57,70,0.18); margin-bottom: 24px;">
+                </div>
+
+
+                <!-- Corazones flotantes -->
+                <span class="floating-heart" style="left:10vw; animation-delay:0s; font-size:2.5rem; color:#e63946;">❤️</span>
+                <span class="floating-heart" style="left:25vw; animation-delay:2s; font-size:2rem; color:#ff6f91;">💖</span>
+                <span class="floating-heart" style="left:40vw; animation-delay:1s; font-size:3rem; color:#e63946;">❤️</span>
+                <span class="floating-heart" style="left:55vw; animation-delay:3s; font-size:2.2rem; color:#ff6f91;">💖</span>
+                <span class="floating-heart" style="left:70vw; animation-delay:1.5s; font-size:2.8rem; color:#e63946;">❤️</span>
+                <span class="floating-heart" style="left:85vw; animation-delay:2.5s; font-size:2rem; color:#ff6f91;">💖</span>
+        <div style="position: fixed; top: 0; left: 0; width: 80px; height: 100vh; pointer-events: none; z-index: 10; display: flex; flex-direction: column; justify-content: space-between;">
+            <span style="font-size: 2.5rem; color: #e63946; margin: 20px 0; text-shadow: 1px 1px 4px #fff;">❤️</span>
+            <span style="font-size: 2rem; color: #ff6f91; margin: 20px 0; text-shadow: 1px 1px 4px #fff;">💖</span>
+            <span style="font-size: 2.5rem; color: #e63946; margin: 20px 0; text-shadow: 1px 1px 4px #fff;">❤️</span>
+            <span style="font-size: 2rem; color: #ff6f91; margin: 20px 0; text-shadow: 1px 1px 4px #fff;">💖</span>
+        </div>
+        <div style="position: fixed; top: 0; right: 0; width: 80px; height: 100vh; pointer-events: none; z-index: 10; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-end;">
+            <span style="font-size: 2.5rem; color: #e63946; margin: 20px 0; text-shadow: 1px 1px 4px #fff;">❤️</span>
+            <span style="font-size: 2rem; color: #ff6f91; margin: 20px 0; text-shadow: 1px 1px 4px #fff;">💖</span>
+            <span style="font-size: 2.5rem; color: #e63946; margin: 20px 0; text-shadow: 1px 1px 4px #fff;">❤️</span>
+            <span style="font-size: 2rem; color: #ff6f91; margin: 20px 0; text-shadow: 1px 1px 4px #fff;">💖</span>
+        </div>
+        </div>
+    </body>
+</html>

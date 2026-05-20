@@ -1,0 +1,150 @@
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="cs.css">
+    <title>FERNANDA</title>
+</head>
+<body>
+    <div class="greeting">
+        <span class="heart">❤
+            <span class="love-phrases">
+                <span class="phrase" style="--angle: -35deg;">Te amo</span>
+                <span class="phrase" style="--angle: 120deg;">Eres mi todo</span>
+                <span class="phrase" style="--angle: 45deg;">Siempre juntos</span>
+                <span class="phrase" style="--angle: 170deg;">Mi vida eres tú</span>
+            </span>
+        </span>
+        <script>
+        // Generar partículas de frases amorosas
+        const phrases = [
+            "Te amo",
+            "Eres mi todo",
+            "Siempre juntos",
+            "Mi vida eres tú"
+        ];
+        const lovePhrases = document.querySelector('.love-phrases');
+        function randomBetween(a, b) {
+            return a + Math.random() * (b - a);
+        }
+        function createParticle() {
+            const phrase = phrases[Math.floor(Math.random() * phrases.length)];
+            const span = document.createElement('span');
+            span.className = 'particle-phrase';
+            span.textContent = phrase;
+            // Ángulo aleatorio en círculo
+            const angle = randomBetween(0, 360);
+            span.style.setProperty('--angle', angle + 'deg');
+            // Duración y distancia aleatoria
+            const duration = randomBetween(2.5, 4.5);
+            span.style.animationDuration = duration + 's';
+            const distance = randomBetween(5, 10);
+            span.style.setProperty('--distance', distance + 'em');
+            lovePhrases.appendChild(span);
+            setTimeout(() => {
+                span.remove();
+            }, duration * 1000);
+        }
+        setInterval(createParticle, 400);
+
+        // Redireccionar al hacer clic en el corazón
+        document.querySelector('.heart').addEventListener('click', function() {
+            window.location.href = 'sombrero.html';
+        });
+        </script>
+</body>
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+}
+.greeting {
+    display: flex;
+    justify-content: center;
+    
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+}
+.heart {
+    font-size: 28em;
+    color: #b30808a2;
+    text-shadow:
+        0 0 30px #ec0000,
+        0 0 60px #ec0000,
+        0 0 90px #ec0000;
+    animation: heartbeat 1s infinite;
+    display: flex;
+    align-items: center;
+    
+    position: relative;
+    left: 0.1em;
+    top: 0.1em;
+}
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+    10%, 30% {
+        transform: scale(1.07);
+    }
+    20%, 40% {
+        transform: scale(0.97);
+    }
+    50% {
+        transform: scale(1.04);
+    }
+    60% {
+        transform: scale(0.99);
+    }
+    70% {
+        transform: scale(1.02);
+    }
+    80% {
+        transform: scale(1);
+    }
+}
+
+.love-phrases {
+    position: absolute;
+
+    width: 0;
+    height: 0;
+    pointer-events: none;
+    z-index: 2;
+}
+.phrase {
+    display: none;
+}
+    .particle-phrase {
+        position: absolute;
+
+        transform: translate(-50%, -50%) rotate(var(--angle)) translate(0, -2.5em) scale(1);
+    font-size: 0.11em;
+    color: rgba(255,0,0,0.35);
+    font-family: 'Arial Rounded MT Bold', Arial, sans-serif;
+    text-shadow: 0 0 10px rgba(138, 25, 25, 0.938), 0 0 20px rgba(255,0,0,0.12);
+    pointer-events: none;
+   
+    animation: particleFloat var(--duration, 3s) linear forwards;
+    opacity: 1;
+    white-space: nowrap;
+}
+@keyframes particleFloat {
+    0% {
+        opacity: 0.85;
+        transform: rotate(var(--angle)) translate(0, -2.5em) scale(1);
+    }
+    80% {
+        opacity: 0.5;
+    }
+    100% {
+        opacity: 0;
+        transform: rotate(var(--angle)) translate(0, calc(-1 * var(--distance, 8em))) scale(1.12);
+    }
+}
+</style>
+</body>
+</html>
